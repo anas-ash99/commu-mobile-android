@@ -1,20 +1,19 @@
 package com.commu.mobile.presentaion.viewmodel
 
 import android.os.Build
-import android.os.Handler
-import android.os.Looper
 import androidx.annotation.RequiresApi
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.commu.mobile.R
 import com.commu.mobile.data.db.Data.loggedInUser
 import com.commu.mobile.data.network.WebSocketClient
+import com.commu.mobile.data.reposotiry.AgoraRepository
 import com.commu.mobile.data.reposotiry.ChatRepository
 import com.commu.mobile.data.reposotiry.MessageRepository
 import com.commu.mobile.data.reposotiry.UserRepository
+import com.commu.mobile.model.Call
 import com.commu.mobile.model.Chat
 import com.commu.mobile.model.Message
 import com.commu.mobile.model.User
@@ -23,7 +22,6 @@ import com.commu.mobile.presentaion.events.ChatScreenEvents
 import com.commu.mobile.presentaion.state.ChatScreenState
 import com.commu.mobile.utils.TimeUtils
 import com.commu.mobile.utils.getDateForChat
-import com.commu.mobile.utils.getTimeForChatItem
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -41,6 +39,9 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonDecoder
+import kotlinx.serialization.json.encodeToJsonElement
+import java.time.LocalDateTime
 import java.util.UUID
 import javax.inject.Inject
 
@@ -48,6 +49,7 @@ import javax.inject.Inject
 class ChatViewModel @Inject constructor(
     private val messageRepository: MessageRepository,
     private val chatRepository: ChatRepository,
+    private val webSocketClient: WebSocketClient,
     userRepository: UserRepository,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
@@ -180,7 +182,35 @@ class ChatViewModel @Inject constructor(
                     startJob()
                 }
             }
+            ChatScreenEvents.OnCallButtonClick -> {
+                requestCall()
+//                agoraRepository.joinChannel("test_channel")
+            }
         }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun requestCall() {
+        val url = "ws://10.0.0.1:8080/ws?clientID=${loggedInUser!!.id}-android"
+        val call = Call(
+            id = "asd",
+            callerId = loggedInUser!!.id,
+            receiverId = _userChattingWith.id,
+            status = "calling",
+            chatName = "test_channel",
+            createdAt = LocalDateTime.now().toString()
+        )
+        val wsMessage = WsMessage(
+            type = "request_call",
+            data = Json.encodeToJsonElement(call).toString()
+        )
+        viewModelScope.launch {
+            webSocketClient.sendMessage(
+                Json.encodeToJsonElement(wsMessage).toString(),
+                url
+            )
+        }
+
     }
 
     private fun startJob() {

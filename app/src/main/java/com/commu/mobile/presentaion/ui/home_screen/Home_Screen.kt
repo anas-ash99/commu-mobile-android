@@ -1,5 +1,10 @@
 package com.commu.mobile.presentaion.ui.home_screen
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -20,6 +25,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -32,11 +38,13 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.commu.mobile.model.User
 import com.commu.mobile.presentaion.events.HomeScreenEvents
 import com.commu.mobile.presentaion.viewmodel.HomeViewModel
 import com.commu.mobile.shared.AppScreen
+import kotlinx.coroutines.delay
 
 @Composable
 fun HomeScreen(
@@ -81,6 +89,7 @@ fun HomeScreen(
             }
 
         } else {
+
             Text(state.uiTrigger.toString(), Modifier.size(0.dp))
             Column(
                 Modifier.padding(innerPadding)
@@ -107,8 +116,37 @@ fun HomeScreen(
                     )
                 }
             }
+
+            AnimatedVisibility(
+                visible = state.isReceivingCallUiShown,
+                enter = expandVertically() + fadeIn(),
+                exit = shrinkVertically() + fadeOut()
+            ) {
+                ReceivingCall(homeViewModel::onEvent, User())
+            }
+
         }
 
+    }
+}
+
+@Composable
+fun NotificationBanner(text: String, onDismiss: () -> Unit) {
+    LaunchedEffect(Unit) {
+        delay(3000) // Hide after 3 seconds
+        onDismiss()
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(Color.Red)
+            .padding(16.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(text, color = Color.White, fontWeight = FontWeight.Bold)
     }
 }
 

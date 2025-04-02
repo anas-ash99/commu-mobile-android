@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.room.Room
 import com.commu.mobile.data.db.AppDatabase
 import com.commu.mobile.data.db.ChatDao
+import com.commu.mobile.data.db.MessageDao
+import com.commu.mobile.data.db.UserDao
 import com.commu.mobile.data.network.ChatApi
 import com.commu.mobile.data.network.MessageApi
 import com.commu.mobile.data.network.UserApi
@@ -13,8 +15,6 @@ import com.commu.mobile.data.reposotiry.ChatRepository
 import com.commu.mobile.data.reposotiry.MessageRepoImpl
 import com.commu.mobile.data.reposotiry.MessageRepository
 import com.commu.mobile.data.reposotiry.UserRepository
-import com.commu.mobile.data.db.MessageDao
-import com.commu.mobile.data.db.UserDao
 import com.commu.mobile.utils.SharedPreferencesHelper
 import dagger.Module
 import dagger.Provides
@@ -32,7 +32,7 @@ object AppModule {
     @Singleton
     @Provides
     fun provideRetrofit(): Retrofit {
-        val baseUrlLocalRealDevice = "http://192.168.0.82:8080"
+        val baseUrlLocalRealDevice = "http://10.0.0.1:8080"
         return Retrofit.Builder()
             .baseUrl(baseUrlLocalRealDevice)
             .addConverterFactory(GsonConverterFactory.create())
@@ -123,3 +123,4 @@ object AppModule {
     }
 
 }
+

@@ -95,7 +95,9 @@ fun ChatAppTopBar(user: User, onAction: (ChatScreenEvents) -> Unit, navControlle
         },
 
         actions = {
-            IconButton(onClick = { /* Handle search action */ }) {
+            IconButton(onClick = {
+                onAction(ChatScreenEvents.OnCallButtonClick)
+            }) {
                 Icon(painter = painterResource(id = R.drawable.phone), contentDescription = "phone", Modifier.size(30.dp))
             }
         }

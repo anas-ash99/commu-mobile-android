@@ -9,12 +9,12 @@ plugins {
 
 android {
     namespace = "com.commu.mobile"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.commu.mobile"
         minSdk = 24
-        targetSdk = 34
+        targetSdk = 35
         versionCode = 1
         versionName = "1.0"
 
@@ -72,6 +72,9 @@ dependencies {
     implementation(libs.androidx.room.runtime)
     kapt(libs.androidx.room.compiler)
     implementation(libs.androidx.room.ktx)
+
+    /// agora
+    implementation(libs.full.sdk)
 
     implementation(libs.androidx.material.icons.extended)
 

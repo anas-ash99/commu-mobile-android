@@ -6,5 +6,6 @@ data class HomeState(
     var chats:ArrayList<Chat> = arrayListOf(),
     val isChatsLoading :Boolean = false,
     val uiTrigger: Int = 0,
-    val isUserListDialogShown:Boolean = false
+    val isUserListDialogShown:Boolean = false,
+    val isReceivingCallUiShown:Boolean = false
 )

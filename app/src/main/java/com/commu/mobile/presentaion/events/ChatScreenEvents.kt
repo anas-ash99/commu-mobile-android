@@ -11,5 +11,6 @@ sealed interface ChatScreenEvents {
     data object OnSendClick :ChatScreenEvents
     data object OnMicClick :ChatScreenEvents
     data object OnUserHeaderClick :ChatScreenEvents
+    data object OnCallButtonClick :ChatScreenEvents
 
 }

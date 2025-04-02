@@ -6,9 +6,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.commu.mobile.data.db.Data.loggedInUser
 import com.commu.mobile.data.network.WebSocketClient
+import com.commu.mobile.data.reposotiry.AgoraRepository
 import com.commu.mobile.data.reposotiry.ChatRepository
 import com.commu.mobile.data.reposotiry.MessageRepository
 import com.commu.mobile.data.reposotiry.UserRepository
+import com.commu.mobile.model.Call
 import com.commu.mobile.model.Chat
 import com.commu.mobile.model.Message
 import com.commu.mobile.model.User
@@ -32,14 +34,15 @@ class HomeViewModel @Inject constructor(
     private val webSocketClient: WebSocketClient,
     private val chatRepository: ChatRepository,
     private val messageRepository: MessageRepository,
-    private val userRepository: UserRepository
+    private val userRepository: UserRepository,
+    private val agoraRepository: AgoraRepository
 ) : ViewModel() {
 
     val state = MutableStateFlow(HomeState())
     val friends: Flow<List<User>> = userRepository.friends
     val chats: Flow<List<Chat>> = chatRepository.getChats()
     val lastMessages: Flow<List<Message>> = messageRepository.getLastMessages()
-    private val websocketBaseUrl = "ws://192.168.0.82:8080/ws"
+    private val websocketBaseUrl = "ws://10.0.0.1:8080/ws"
 
     init {
         syncFriends()
@@ -83,6 +86,17 @@ class HomeViewModel @Inject constructor(
                         createNewChat(chatMessage)
                     }
                     messageRepository.saveMessage(chatMessage)
+                } else if (message.type == "request_call") {
+                    val call = Json.decodeFromString<Call>(message.data)
+                    if (call.receiverId == loggedInUser!!.id && call.status == "calling") {
+                        state.update { body ->
+                            body.copy(
+                                isReceivingCallUiShown = true
+                            )
+                        }
+                    }
+                }else if (message.type == "call_response"){
+
                 }
             }
         }
@@ -131,8 +145,18 @@ class HomeViewModel @Inject constructor(
             is HomeScreenEvents.OnLifecycleChange -> {
                 handleLifecycleEventChange(event.event)
             }
-        }
 
+            HomeScreenEvents.OnDismissCall -> {
+                state.update { body->
+                    body.copy(
+                        isReceivingCallUiShown = false
+                    )
+                }
+            }
+            HomeScreenEvents.OnAcceptCall -> {
+                agoraRepository.joinChannel("test_channel")
+            }
+        }
     }
 
     private fun handleLifecycleEventChange(event: Lifecycle.Event) {

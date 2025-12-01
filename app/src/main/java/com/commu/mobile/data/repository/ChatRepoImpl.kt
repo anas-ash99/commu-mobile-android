@@ -1,9 +1,7 @@
-package com.commu.mobile.data.reposotiry
+package com.commu.mobile.data.repository
 
 import android.util.Log
 import com.commu.mobile.data.db.ChatDao
-import com.commu.mobile.data.db.MessageDao
-import com.commu.mobile.data.db.UserDao
 import com.commu.mobile.data.network.ChatApi
 import com.commu.mobile.model.Chat
 import kotlinx.coroutines.flow.Flow

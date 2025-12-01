@@ -1,4 +1,4 @@
-package com.commu.mobile.data.reposotiry
+package com.commu.mobile.data.repository
 
 
 import com.commu.mobile.model.Chat

@@ -15,8 +15,6 @@ interface MessageDao {
     @Query("SELECT * FROM messages WHERE authorUserId = :userId")
     suspend fun findMessagesByUser(userId: String): List<Message>
 
-
-
     @Upsert
     suspend fun saveMessage(message: Message)
 

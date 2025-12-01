@@ -1,4 +1,4 @@
-package com.commu.mobile.data.reposotiry
+package com.commu.mobile.data.repository
 
 import android.content.Context
 import io.agora.rtc2.ChannelMediaOptions
@@ -29,10 +29,8 @@ class AgoraRepository(context: Context) {
         override fun onUserOffline(uid: Int, reason: Int) {
             super.onUserOffline(uid, reason)
             println("User offline: $uid")
-
         }
     }
-
 
     init {
         try {

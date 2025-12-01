@@ -1,7 +1,7 @@
 package com.commu.mobile.di
 
 import android.content.Context
-import com.commu.mobile.data.reposotiry.AgoraRepository
+import com.commu.mobile.data.repository.AgoraRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn

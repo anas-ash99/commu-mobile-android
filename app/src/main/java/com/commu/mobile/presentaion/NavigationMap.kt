@@ -9,6 +9,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.commu.mobile.presentaion.ui.call_screen.CallScreen
 import com.commu.mobile.presentaion.ui.chat_screen.ChatScreen
 import com.commu.mobile.presentaion.ui.home_screen.HomeScreen
 import com.commu.mobile.presentaion.ui.login_screen.LoginScreen
@@ -34,6 +35,11 @@ fun NavigationMap( lifecycleOwner: LifecycleOwner) {
 
             ) {
             LoginScreen(navController, userViewModel)
+        }
+        composable(
+            route = AppScreen.CALL_SCREEN.name + "/{callId}"
+        ){
+            CallScreen(navController)
         }
 
         composable(

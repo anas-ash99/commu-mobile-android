@@ -13,5 +13,6 @@ data class ChatScreenState(
     val trailingIcon:Int = R.drawable.mic2,
     val uiTrigger:Int = 0,
     val isDateLabelVisible:Boolean = false,
-    val dateLabelText:String = ""
+    val dateLabelText:String = "",
+    val navigationScreen:String = ""
 )

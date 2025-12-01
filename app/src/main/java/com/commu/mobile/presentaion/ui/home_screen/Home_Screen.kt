@@ -1,5 +1,6 @@
 package com.commu.mobile.presentaion.ui.home_screen
 
+import android.util.Log
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -58,6 +59,14 @@ fun HomeScreen(
     val friends by homeViewModel.friends.collectAsState(emptyList())
     TrackUserActivity(lifecycleOwner) {
         homeViewModel.onEvent(HomeScreenEvents.OnLifecycleChange(it))
+    }
+
+    LaunchedEffect(state.navigationState) {
+        Log.i("navigation", state.navigationState)
+        if (state.navigationState.isNotBlank() && state.navigationState != AppScreen.HOME_SCREEN.name) {
+            navController.navigate(route = state.navigationState)
+            homeViewModel.resetNavigation()
+        }
     }
     Scaffold(
         modifier = Modifier.fillMaxSize(),

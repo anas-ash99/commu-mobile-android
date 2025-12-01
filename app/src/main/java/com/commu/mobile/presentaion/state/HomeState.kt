@@ -7,5 +7,6 @@ data class HomeState(
     val isChatsLoading :Boolean = false,
     val uiTrigger: Int = 0,
     val isUserListDialogShown:Boolean = false,
-    val isReceivingCallUiShown:Boolean = false
+    val isReceivingCallUiShown:Boolean = false,
+    val navigationState:String = ""
 )

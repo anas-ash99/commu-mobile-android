@@ -6,10 +6,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.commu.mobile.data.db.Data.loggedInUser
 import com.commu.mobile.data.network.WebSocketClient
-import com.commu.mobile.data.reposotiry.AgoraRepository
-import com.commu.mobile.data.reposotiry.ChatRepository
-import com.commu.mobile.data.reposotiry.MessageRepository
-import com.commu.mobile.data.reposotiry.UserRepository
+import com.commu.mobile.data.repository.AgoraRepository
+import com.commu.mobile.data.repository.ChatRepository
+import com.commu.mobile.data.repository.MessageRepository
+import com.commu.mobile.data.repository.UserRepository
 import com.commu.mobile.model.Call
 import com.commu.mobile.model.Chat
 import com.commu.mobile.model.Message
@@ -17,6 +17,7 @@ import com.commu.mobile.model.User
 import com.commu.mobile.model.WsMessage
 import com.commu.mobile.presentaion.events.HomeScreenEvents
 import com.commu.mobile.presentaion.state.HomeState
+import com.commu.mobile.shared.AppScreen
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -42,7 +43,7 @@ class HomeViewModel @Inject constructor(
     val friends: Flow<List<User>> = userRepository.friends
     val chats: Flow<List<Chat>> = chatRepository.getChats()
     val lastMessages: Flow<List<Message>> = messageRepository.getLastMessages()
-    private val websocketBaseUrl = "ws://10.0.0.1:8080/ws"
+    private val websocketBaseUrl = "ws://10.0.0.14:8080/ws"
 
     init {
         syncFriends()
@@ -60,6 +61,14 @@ class HomeViewModel @Inject constructor(
     private fun syncMessages() {
         viewModelScope.launch {
             messageRepository.syncMessages(loggedInUser!!.id)
+        }
+    }
+
+    fun resetNavigation() {
+        state.update { body ->
+            body.copy(
+                navigationState = ""
+            )
         }
     }
 
@@ -86,16 +95,21 @@ class HomeViewModel @Inject constructor(
                         createNewChat(chatMessage)
                     }
                     messageRepository.saveMessage(chatMessage)
-                } else if (message.type == "request_call") {
+                } else if (message.type == "create_call") {
                     val call = Json.decodeFromString<Call>(message.data)
                     if (call.receiverId == loggedInUser!!.id && call.status == "calling") {
+//                        state.update { body ->
+//                            body.copy(
+//                                isReceivingCallUiShown = true
+//                            )
+//                        }
                         state.update { body ->
                             body.copy(
-                                isReceivingCallUiShown = true
+                                navigationState = AppScreen.CALL_SCREEN.name + "/" + call.id
                             )
                         }
                     }
-                }else if (message.type == "call_response"){
+                } else if (message.type == "call_response") {
 
                 }
             }
@@ -147,12 +161,13 @@ class HomeViewModel @Inject constructor(
             }
 
             HomeScreenEvents.OnDismissCall -> {
-                state.update { body->
+                state.update { body ->
                     body.copy(
                         isReceivingCallUiShown = false
                     )
                 }
             }
+
             HomeScreenEvents.OnAcceptCall -> {
                 agoraRepository.joinChannel("test_channel")
             }

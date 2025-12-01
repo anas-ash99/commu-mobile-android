@@ -3,18 +3,22 @@ package com.commu.mobile.di
 import android.content.Context
 import androidx.room.Room
 import com.commu.mobile.data.db.AppDatabase
+import com.commu.mobile.data.db.CallDao
 import com.commu.mobile.data.db.ChatDao
 import com.commu.mobile.data.db.MessageDao
 import com.commu.mobile.data.db.UserDao
+import com.commu.mobile.data.network.CallApi
 import com.commu.mobile.data.network.ChatApi
 import com.commu.mobile.data.network.MessageApi
 import com.commu.mobile.data.network.UserApi
 import com.commu.mobile.data.network.WebSocketClient
-import com.commu.mobile.data.reposotiry.ChatRepoImpl
-import com.commu.mobile.data.reposotiry.ChatRepository
-import com.commu.mobile.data.reposotiry.MessageRepoImpl
-import com.commu.mobile.data.reposotiry.MessageRepository
-import com.commu.mobile.data.reposotiry.UserRepository
+import com.commu.mobile.data.repository.CallRepository
+import com.commu.mobile.data.repository.ChatRepoImpl
+import com.commu.mobile.data.repository.ChatRepository
+import com.commu.mobile.data.repository.MessageRepoImpl
+import com.commu.mobile.data.repository.MessageRepository
+import com.commu.mobile.data.repository.UserRepository
+import com.commu.mobile.model.Call
 import com.commu.mobile.utils.SharedPreferencesHelper
 import dagger.Module
 import dagger.Provides
@@ -32,7 +36,7 @@ object AppModule {
     @Singleton
     @Provides
     fun provideRetrofit(): Retrofit {
-        val baseUrlLocalRealDevice = "http://10.0.0.1:8080"
+        val baseUrlLocalRealDevice = "http://10.0.0.14:8080" // run ipconfig getifaddr en0
         return Retrofit.Builder()
             .baseUrl(baseUrlLocalRealDevice)
             .addConverterFactory(GsonConverterFactory.create())
@@ -56,6 +60,10 @@ object AppModule {
     fun provideChatDao(database: AppDatabase): ChatDao {
         return database.chatDao()
     }
+    @Provides
+    fun provideCallDao(database: AppDatabase): CallDao {
+        return database.callDao()
+    }
 
     @Provides
     fun provideMessageDao(database: AppDatabase): MessageDao {
@@ -71,6 +79,12 @@ object AppModule {
     @Provides
     fun provideChatApi(retrofit: Retrofit): ChatApi {
         return retrofit.create(ChatApi::class.java)
+    }
+
+    @Singleton
+    @Provides
+    fun provideCallApi(retrofit: Retrofit): CallApi {
+        return retrofit.create(CallApi::class.java)
     }
 
     @Singleton
@@ -98,6 +112,15 @@ object AppModule {
         chatDao: ChatDao
     ): ChatRepository {
         return ChatRepoImpl(chatApi, chatDao)
+    }
+
+    @Singleton
+    @Provides
+    fun provideCallRepo(
+        callDao: CallDao,
+        callApi: CallApi
+    ): CallRepository {
+        return CallRepository(callDao,callApi)
     }
 
     @Singleton

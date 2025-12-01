@@ -1,6 +1,7 @@
 package com.commu.mobile.presentaion.ui.chat_screen
 
 import android.os.Build
+import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
@@ -35,6 +36,7 @@ import com.commu.mobile.data.db.Data.loggedInUser
 import com.commu.mobile.model.User
 import com.commu.mobile.presentaion.events.ChatScreenEvents
 import com.commu.mobile.presentaion.viewmodel.ChatViewModel
+import com.commu.mobile.shared.AppScreen
 import com.commu.mobile.utils.getDateForChat
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -80,6 +82,14 @@ fun ChatScreen(
         val index = state.messages.lastIndex
         if (index > 0) {
             listState.scrollToItem(state.scrollPosition)
+        }
+    }
+
+    LaunchedEffect(state.navigationScreen) {
+        Log.i("navigation", state.navigationScreen)
+        if (state.navigationScreen.isNotBlank() && state.navigationScreen != AppScreen.CHAT_SCREEN.name) {
+            navController.navigate(route = state.navigationScreen)
+            viewModel.resetNavigation()
         }
     }
     Scaffold(

@@ -14,6 +14,5 @@ data class Chat(
     var id:String = "",
     var users:List<String> = arrayListOf(),
     var createdAt:String = "",
-    var isOnline: Boolean = false,
     var unseenMessagesCount:Int = 0
 )

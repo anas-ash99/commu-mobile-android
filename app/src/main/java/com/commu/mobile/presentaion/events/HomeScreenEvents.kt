@@ -10,5 +10,4 @@ sealed interface HomeScreenEvents {
     data object OnDismissCall :HomeScreenEvents
     data object OnAcceptCall :HomeScreenEvents
     data class RequestDialog(val request: Boolean): HomeScreenEvents
-    data class OnLifecycleChange(val event: Lifecycle.Event): HomeScreenEvents
 }

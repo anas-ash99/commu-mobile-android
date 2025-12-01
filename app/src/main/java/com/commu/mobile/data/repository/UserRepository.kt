@@ -30,9 +30,14 @@ class UserRepository @Inject constructor(
         return userDao.getUser(userId)
     }
 
+    suspend fun setOnlineStatus(userId:String, status: Boolean){
+        userDao.updateUserStatus(userId, status)
+    }
     fun getAllUsers(): Flow<List<User>> = flow{
         try {
-            emit(userApi.getAllUsers())
+            val users = userApi.getAllUsers()
+            println(users)
+            emit(users)
         }catch (e:Exception){
             Log.e("fetching all users", e.message, e)
             emit(arrayListOf())

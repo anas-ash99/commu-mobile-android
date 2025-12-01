@@ -13,3 +13,6 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Google Services file - Contains sensitive API keys. Do not commit.
+/app/google-services.json

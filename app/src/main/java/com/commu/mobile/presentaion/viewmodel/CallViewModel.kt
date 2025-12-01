@@ -93,7 +93,6 @@ class CallViewModel @Inject constructor(
             )
             webSocketClient.sendMessage(
                 Json.encodeToJsonElement(wsMsg).toString(),
-                ""
             )
         }
     }

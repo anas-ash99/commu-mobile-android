@@ -8,6 +8,8 @@ plugins {
 }
 
 android {
+
+
     namespace = "com.commu.mobile"
     compileSdk = 35
 
@@ -19,6 +21,10 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "HOST_NAME", "\"192.168.31.74\"") // run ipconfig getifaddr en0
+        buildConfigField("String", "PORT_NUMBER", "\"8080\"")
+
+
     }
 
     buildTypes {
@@ -28,6 +34,10 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+        }
+        debug {
+            isMinifyEnabled = false
+
         }
     }
     compileOptions {
@@ -39,6 +49,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

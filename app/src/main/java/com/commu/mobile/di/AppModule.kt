@@ -2,6 +2,7 @@ package com.commu.mobile.di
 
 import android.content.Context
 import androidx.room.Room
+import com.commu.mobile.data.Constants.HOST
 import com.commu.mobile.data.db.AppDatabase
 import com.commu.mobile.data.db.CallDao
 import com.commu.mobile.data.db.ChatDao
@@ -18,7 +19,6 @@ import com.commu.mobile.data.repository.ChatRepository
 import com.commu.mobile.data.repository.MessageRepoImpl
 import com.commu.mobile.data.repository.MessageRepository
 import com.commu.mobile.data.repository.UserRepository
-import com.commu.mobile.model.Call
 import com.commu.mobile.utils.SharedPreferencesHelper
 import dagger.Module
 import dagger.Provides
@@ -28,6 +28,7 @@ import dagger.hilt.components.SingletonComponent
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
 @Module
@@ -36,11 +37,16 @@ object AppModule {
     @Singleton
     @Provides
     fun provideRetrofit(): Retrofit {
-        val baseUrlLocalRealDevice = "http://10.0.0.14:8080" // run ipconfig getifaddr en0
+        val okHttpClient = OkHttpClient.Builder()
+            .connectTimeout(30, TimeUnit.SECONDS) // Increase connect timeout
+            .readTimeout(30, TimeUnit.SECONDS)
+            .writeTimeout(30, TimeUnit.SECONDS)
+            .build()
+        val baseUrlLocalRealDevice = "http://$HOST"
         return Retrofit.Builder()
             .baseUrl(baseUrlLocalRealDevice)
             .addConverterFactory(GsonConverterFactory.create())
-            .client(OkHttpClient.Builder().build())
+            .client(okHttpClient)
             .build()
     }
 

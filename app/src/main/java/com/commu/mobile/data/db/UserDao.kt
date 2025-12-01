@@ -20,4 +20,7 @@ interface UserDao {
 
     @Upsert
     suspend fun saveFriends(users: List<User>)
+
+    @Query("UPDATE users SET isOnline = :status WHERE id = :userId")
+    suspend fun updateUserStatus(userId: String, status: Boolean)
 }

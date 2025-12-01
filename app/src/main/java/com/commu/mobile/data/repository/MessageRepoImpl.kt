@@ -1,8 +1,10 @@
 package com.commu.mobile.data.repository
 
 import android.util.Log
+import com.commu.mobile.data.db.ChatDao
 import com.commu.mobile.data.db.MessageDao
 import com.commu.mobile.data.network.MessageApi
+import com.commu.mobile.model.Chat
 import com.commu.mobile.model.Message
 import com.commu.mobile.model.MessageBody
 import kotlinx.coroutines.flow.Flow
@@ -13,7 +15,8 @@ import javax.inject.Inject
 
 class MessageRepoImpl @Inject constructor(
     private val messageApi: MessageApi,
-    private val messageDao: MessageDao
+    private val messageDao: MessageDao,
+    private val chatDao: ChatDao
 ) : MessageRepository {
 
     override fun getMessageForChat(chatId: String): Flow<List<Message>>  {
@@ -48,6 +51,13 @@ class MessageRepoImpl @Inject constructor(
     }
 
     override suspend fun saveMessage(message: Message) {
+        if (chatDao.chatExists(message.chatId)){
+            chatDao.saveChat(Chat(
+                id = message.chatId,
+                users = listOf(message.authorUserId, message.otherUserId),
+                createdAt = message.createdAt,
+            ))
+        }
         messageDao.saveMessage(message)
     }
 

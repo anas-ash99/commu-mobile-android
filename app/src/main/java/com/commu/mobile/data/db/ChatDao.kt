@@ -15,6 +15,9 @@ interface ChatDao {
     @Query("SELECT * FROM chats WHERE id = :chatId")
     suspend fun findChat(chatId: String): Chat?
 
+    @Query("SELECT EXISTS(SELECT * FROM chats WHERE id = :chatId)")
+    suspend fun chatExists(chatId: String): Boolean
+
     @Upsert
     suspend fun saveChat(chat: Chat)
 

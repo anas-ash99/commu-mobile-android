@@ -224,12 +224,10 @@ class ChatViewModel @Inject constructor(
 
     private fun startJob() {
         if (job?.isActive == true) {
-            println("Job is already running.")
             return
         }
         job = viewModelScope.launch {
             if (isActive) { // Ensure the coroutine wasn't canceled
-                println("Waiting for 3 seconds...")
                 delay(3000)
                 state.update { body ->
                     body.copy(
@@ -244,7 +242,6 @@ class ChatViewModel @Inject constructor(
     // Function to cancel the job
     private fun cancelJob() {
         job?.cancel()
-        println("Job cancelled.")
     }
 
     private suspend fun createNewChat() {

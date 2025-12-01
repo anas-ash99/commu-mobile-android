@@ -17,10 +17,15 @@ import com.commu.mobile.presentaion.viewmodel.UserViewModel
 import com.commu.mobile.shared.AppScreen
 
 @Composable
-fun NavigationMap( lifecycleOwner: LifecycleOwner) {
+fun NavigationMap() {
     val navController = rememberNavController()
     val userViewModel: UserViewModel = hiltViewModel()
 
+
+    BingPoller(
+        onResume = {userViewModel.connectWs()},
+        sendBingRequest = { userViewModel.sendPingRequest() }
+    )
     NavHost(
         navController = navController,
         startDestination = if (userViewModel.loggedUser == null) AppScreen.LOGIN_SCREEN.name else AppScreen.HOME_SCREEN.name
@@ -28,7 +33,7 @@ fun NavigationMap( lifecycleOwner: LifecycleOwner) {
         composable(
             route = AppScreen.HOME_SCREEN.name,
         ) {
-            HomeScreen(navController, lifecycleOwner)
+            HomeScreen(navController)
         }
         composable(
             route = AppScreen.LOGIN_SCREEN.name,

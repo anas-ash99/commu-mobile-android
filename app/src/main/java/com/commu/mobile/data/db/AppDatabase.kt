@@ -10,7 +10,7 @@ import com.commu.mobile.model.User
 
 @Database(
     entities = [User::class, Message::class, Chat::class, Call::class],
-    version = 5,
+    version = 6,
     exportSchema = false
 )
 @TypeConverters(Converters::class)

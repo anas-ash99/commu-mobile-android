@@ -131,8 +131,8 @@ object AppModule {
 
     @Singleton
     @Provides
-    fun provideMessageRepo(messageApi: MessageApi, messageDao: MessageDao): MessageRepository {
-        return MessageRepoImpl(messageApi, messageDao)
+    fun provideMessageRepo(messageApi: MessageApi, messageDao: MessageDao, chatDao: ChatDao): MessageRepository {
+        return MessageRepoImpl(messageApi, messageDao, chatDao)
     }
 
     @Singleton

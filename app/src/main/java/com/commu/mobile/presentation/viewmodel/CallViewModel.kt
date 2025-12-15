@@ -6,7 +6,9 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.commu.mobile.data.enums.UiEvent
-import com.commu.mobile.data.enums.UiEvent.*
+import com.commu.mobile.data.enums.UiEvent.BackClick
+import com.commu.mobile.data.enums.UiEvent.RequestPermission
+import com.commu.mobile.data.enums.UiEvent.ToastMessage
 import com.commu.mobile.data.repository.AgoraRepository
 import com.commu.mobile.data.repository.call.CallRepository
 import com.commu.mobile.data.repository.user.UserRepository

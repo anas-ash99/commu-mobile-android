@@ -1,7 +1,5 @@
 package com.commu.mobile.data.enums
 
-import android.R
-import com.commu.mobile.model.Call
 
 sealed class UiEvent {
     data class Navigation(val route: String): UiEvent()

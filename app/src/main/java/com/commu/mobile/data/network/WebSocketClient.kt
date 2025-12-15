@@ -4,28 +4,31 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import com.commu.mobile.data.Constants.HOST
+import com.commu.mobile.data.enums.WebSocketEvent
 import com.commu.mobile.data.enums.WsMessageType
-import com.commu.mobile.data.network.WebSocketEvent.*
-import com.commu.mobile.model.Call
+import com.commu.mobile.data.enums.WebSocketEvent.NewAgoraToken
+import com.commu.mobile.data.enums.WebSocketEvent.NewCallRequest
+import com.commu.mobile.data.enums.WebSocketEvent.NewCallResponse
+import com.commu.mobile.data.enums.WebSocketEvent.NewChatMessage
+import com.commu.mobile.data.enums.WebSocketEvent.OnlineStatusChange
+import com.commu.mobile.data.enums.WebSocketEvent.UpdateCallStatus
+import com.commu.mobile.data.enums.WebSocketEvent.UpdateUser
 import com.commu.mobile.model.CallResponse
 import com.commu.mobile.model.CallWithToken
 import com.commu.mobile.model.Message
 import com.commu.mobile.model.User
-import com.commu.mobile.model.WsMessage
 import com.commu.mobile.model.network.AgoraTokenRequest
 import com.commu.mobile.model.network.OnlineStausRequest
+import com.commu.mobile.model.network.WsMessage
 import kotlinx.coroutines.channels.BufferOverflow
-import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
-import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
 import okhttp3.WebSocket
 import okhttp3.WebSocketListener
-import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -55,7 +58,6 @@ class WebSocketClient @Inject constructor (
             }
 
             override fun onMessage(webSocket: WebSocket, text: String) {
-                println("new ws message $text")
                 handelIncomingMessages(text)
             }
 
@@ -76,7 +78,6 @@ class WebSocketClient @Inject constructor (
 
 
     private fun handelIncomingMessages(msg: String) {
-        println("web socket new message $msg")
         val message = Json.decodeFromString<WsMessage>(msg)
         when (WsMessageType.fromValue(message.type)) {
             WsMessageType.UPDATE_USER -> {
@@ -129,7 +130,7 @@ class WebSocketClient @Inject constructor (
     }
 
     fun sendMessage(text: String): Boolean {
-        // 1. Check if socket exists
+        //  Check if socket exists
         if (webSocket == null) {
             connect()
             return false
@@ -137,12 +138,10 @@ class WebSocketClient @Inject constructor (
 
         val success = webSocket?.send(text) == true
 
-        // 3. If send failed (returns false), the socket is likely dead
         if (!success) {
             webSocket = null
             connect()
         }
-
         return success
     }
 

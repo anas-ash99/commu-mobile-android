@@ -6,18 +6,15 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.commu.mobile.R
-import com.commu.mobile.data.enums.AppScreen
 import com.commu.mobile.data.enums.UiEvent
 import com.commu.mobile.data.repository.chat.ChatRepository
 import com.commu.mobile.data.repository.chat.MessageRepository
 import com.commu.mobile.data.repository.user.UserRepository
-import com.commu.mobile.model.Call
 import com.commu.mobile.model.Chat
 import com.commu.mobile.model.Message
 import com.commu.mobile.model.ui.Quadruple
 import com.commu.mobile.presentation.events.ChatScreenEvents
 import com.commu.mobile.presentation.state.ChatScreenState
-import com.commu.mobile.utils.TimeUtils
 import com.commu.mobile.utils.getDateForChat
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
@@ -160,7 +157,7 @@ class ChatViewModel @Inject constructor(
 
     private fun markMessagesAsRead(message: Message) {
         if (message.seenAt == null && message.authorUserId != _state.value.loggedInUser!!.id) {
-            message.seenAt = TimeUtils.formatCurrentDateTime()
+            message.seenAt = Instant.now().toString()
             viewModelScope.launch {
                 messageRepository.sendMessage(message)
             }

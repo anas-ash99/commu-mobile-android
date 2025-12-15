@@ -1,11 +1,10 @@
 package com.commu.mobile.data.repository.user
 
 import android.util.Log
-import com.commu.mobile.data.data_store.UserStore
+import com.commu.mobile.data.datastore.UserStore
 import com.commu.mobile.data.db.dao.UserDao
 import com.commu.mobile.data.network.UserApi
 import com.commu.mobile.model.User
-import com.commu.mobile.model.network.AgoraTokenRequest
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow

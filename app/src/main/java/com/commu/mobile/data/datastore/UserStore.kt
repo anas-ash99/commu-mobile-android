@@ -1,4 +1,4 @@
-package com.commu.mobile.data.data_store
+package com.commu.mobile.data.datastore
 
 import android.content.Context
 import androidx.datastore.preferences.core.edit
@@ -8,7 +8,6 @@ import com.commu.mobile.model.User
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
 import javax.inject.Singleton

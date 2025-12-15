@@ -1,21 +1,16 @@
 package com.commu.mobile.presentation
 
-import android.app.PictureInPictureParams
 import android.os.Build
 import android.os.Bundle
-import android.util.Rational
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.hilt.navigation.compose.hiltViewModel
 import com.commu.mobile.presentation.ui.call_screen.CallScreen
-import com.commu.mobile.presentation.viewmodel.CallViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 
 @AndroidEntryPoint
 class CallActivity : ComponentActivity() {
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

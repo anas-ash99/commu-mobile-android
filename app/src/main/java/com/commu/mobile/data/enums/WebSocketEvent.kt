@@ -1,6 +1,5 @@
-package com.commu.mobile.data.network
+package com.commu.mobile.data.enums
 
-import com.commu.mobile.model.Call
 import com.commu.mobile.model.CallWithToken
 import com.commu.mobile.model.Message
 import com.commu.mobile.model.User

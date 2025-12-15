@@ -24,7 +24,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.commu.mobile.data.enums.UiEvent
 import com.commu.mobile.presentation.events.HomeScreenEvents
-import com.commu.mobile.presentation.ui.ObserveAsEvents
+import com.commu.mobile.presentation.ui.shared.ObserveAsEvents
 import com.commu.mobile.presentation.ui.home_screen.components.CallList
 import com.commu.mobile.presentation.ui.home_screen.components.ChatList
 import com.commu.mobile.presentation.ui.home_screen.components.Header

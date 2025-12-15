@@ -1,4 +1,4 @@
-package com.commu.mobile.presentation.ui
+package com.commu.mobile.presentation.ui.shared
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect

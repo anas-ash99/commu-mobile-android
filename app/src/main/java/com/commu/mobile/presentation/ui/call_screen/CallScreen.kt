@@ -1,9 +1,6 @@
 package com.commu.mobile.presentation.ui.call_screen
 
 import android.app.Activity
-import android.app.PictureInPictureParams
-import android.os.Build
-import android.util.Rational
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -23,14 +20,12 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.app.PictureInPictureModeChangedInfo
@@ -40,10 +35,9 @@ import com.commu.mobile.R
 import com.commu.mobile.data.enums.UiEvent
 import com.commu.mobile.model.CallStatus
 import com.commu.mobile.presentation.events.CallScreenEvents
-import com.commu.mobile.presentation.ui.ObserveAsEvents
+import com.commu.mobile.presentation.ui.shared.ObserveAsEvents
 import com.commu.mobile.presentation.ui.call_screen.components.ConnectedScreen
 import com.commu.mobile.presentation.ui.call_screen.components.RingingScreen
-import com.commu.mobile.presentation.ui.chat_screen.components.PipCallUI
 import com.commu.mobile.presentation.utils.IMediaPlayer
 import com.commu.mobile.presentation.viewmodel.CallViewModel
 import kotlinx.coroutines.delay

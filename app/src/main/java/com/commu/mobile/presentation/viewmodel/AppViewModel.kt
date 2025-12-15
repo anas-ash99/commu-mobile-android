@@ -3,10 +3,9 @@ package com.commu.mobile.presentation.viewmodel
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.commu.mobile.data.enums.AppScreen
 import com.commu.mobile.data.enums.UiEvent
+import com.commu.mobile.data.enums.WebSocketEvent
 import com.commu.mobile.data.network.WebSocketClient
-import com.commu.mobile.data.network.WebSocketEvent
 import com.commu.mobile.data.repository.call.CallRepository
 import com.commu.mobile.data.repository.chat.MessageRepository
 import com.commu.mobile.data.repository.user.UserRepository

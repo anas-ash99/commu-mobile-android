@@ -2,7 +2,6 @@ package com.commu.mobile.presentation
 
 import android.content.Intent
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
@@ -11,15 +10,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navDeepLink
+import com.commu.mobile.data.enums.AppScreen
+import com.commu.mobile.data.enums.UiEvent
+import com.commu.mobile.presentation.ui.shared.ObserveAsEvents
 import com.commu.mobile.presentation.ui.chat_screen.ChatScreen
 import com.commu.mobile.presentation.ui.home_screen.HomeScreen
 import com.commu.mobile.presentation.ui.login_screen.LoginScreen
 import com.commu.mobile.presentation.viewmodel.AppViewModel
-import com.commu.mobile.data.enums.AppScreen
-import com.commu.mobile.data.enums.UiEvent
-import com.commu.mobile.model.Call
-import com.commu.mobile.presentation.ui.ObserveAsEvents
-import com.commu.mobile.utils.encode
 
 
 @Composable

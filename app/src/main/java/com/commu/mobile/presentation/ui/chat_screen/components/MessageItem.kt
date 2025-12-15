@@ -23,8 +23,8 @@ import androidx.compose.ui.unit.sp
 import com.commu.mobile.model.Message
 import com.commu.mobile.presentation.events.ChatScreenEvents
 import com.commu.mobile.ui.theme.AppColor
-import com.commu.mobile.utils.TimeUtils
 import com.commu.mobile.utils.getDayTime
+import java.time.Instant
 
 @Composable
 fun MessageItem(
@@ -109,7 +109,7 @@ fun MessageItem(
 @Composable
 fun MessageItemPreview() {
     MessageItem(
-        message = Message(content = "Hello, World!", createdAt = TimeUtils.formatCurrentDateTime(), authorUserId = "1"),
+        message = Message(content = "Hello, World!", createdAt = Instant.now().toString(), authorUserId = "1"),
         loggedUserId = "1",
         onAction = {},
     )

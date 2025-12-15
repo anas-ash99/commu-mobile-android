@@ -1,11 +1,9 @@
 package com.commu.mobile.presentation.ui.chat_screen
 
 import android.content.Intent
-import android.os.Build
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.RequiresApi
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -20,10 +18,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,19 +28,18 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import com.commu.mobile.data.enums.UiEvent
+import com.commu.mobile.presentation.CallActivity
 import com.commu.mobile.presentation.events.ChatScreenEvents
+import com.commu.mobile.presentation.ui.shared.ObserveAsEvents
 import com.commu.mobile.presentation.ui.chat_screen.components.ChatAppTopBar
 import com.commu.mobile.presentation.ui.chat_screen.components.ChatBottomBar
 import com.commu.mobile.presentation.ui.chat_screen.components.ChatList
 import com.commu.mobile.presentation.ui.chat_screen.components.DateLabel
 import com.commu.mobile.presentation.viewmodel.ChatViewModel
-import com.commu.mobile.data.enums.UiEvent
-import com.commu.mobile.presentation.CallActivity
-import com.commu.mobile.presentation.ui.ObserveAsEvents
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 
-@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun ChatScreen(
     navController: NavController,
@@ -53,9 +49,6 @@ fun ChatScreen(
 
     val context = LocalContext.current
     val listState = rememberLazyListState()
-
-    var isScrolling by remember { mutableStateOf(false) }
-
     val launcher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
@@ -91,14 +84,13 @@ fun ChatScreen(
         snapshotFlow { listState.isScrollInProgress }
             .distinctUntilChanged()
             .collectLatest { scrolling ->
-                isScrolling = scrolling
                 if (!scrolling) {
                     viewModel.onEvent(ChatScreenEvents.OnStopScrolling)
                 }
             }
     }
     // Collect scrolling updates
-    LaunchedEffect(listState.firstVisibleItemIndex) {
+    LaunchedEffect(remember { derivedStateOf { listState.firstVisibleItemIndex } }) {
         viewModel.onEvent(ChatScreenEvents.OnScroll(listState.firstVisibleItemIndex))
     }
     LaunchedEffect(state.scrollPosition) {

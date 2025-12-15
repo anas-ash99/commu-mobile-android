@@ -15,9 +15,7 @@ object IMediaPlayer {
     private var mediaPlayer: MediaPlayer? = null
     private var audioManager: AudioManager? = null
 
-    /**
-     * NEW FUNCTION: Plays the default system ringtone
-     */
+
     fun playDefaultRingtone(context: Context) {
         stopSound()
 

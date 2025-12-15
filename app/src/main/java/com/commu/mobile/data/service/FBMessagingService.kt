@@ -1,6 +1,6 @@
-package com.commu.mobile.data
+package com.commu.mobile.data.service
 
-
+import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -10,10 +10,17 @@ import android.net.Uri
 import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
+import androidx.core.net.toUri
 import com.commu.mobile.R
+import com.commu.mobile.data.enums.AppScreen
 import com.commu.mobile.data.enums.NotificationType
+import com.commu.mobile.data.repository.call.CallRepository
+import com.commu.mobile.data.repository.chat.MessageRepository
 import com.commu.mobile.data.repository.user.UserRepository
 import com.commu.mobile.model.Call
+import com.commu.mobile.model.CallWithToken
+import com.commu.mobile.model.Message
+import com.commu.mobile.presentation.CallActivity
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import dagger.hilt.android.AndroidEntryPoint
@@ -24,14 +31,6 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
-import androidx.core.net.toUri
-import com.commu.mobile.data.repository.chat.MessageRepository
-import com.commu.mobile.model.Message
-import com.commu.mobile.data.enums.AppScreen
-import com.commu.mobile.data.repository.call.CallRepository
-import com.commu.mobile.model.CallWithToken
-import com.commu.mobile.presentation.CallActivity
-
 
 @AndroidEntryPoint
 class FBMessagingService : FirebaseMessagingService() {
@@ -58,7 +57,7 @@ class FBMessagingService : FirebaseMessagingService() {
 
         // Global Try-Catch to prevent Service crashes from malformed payloads
         try {
-            when (NotificationType.fromString(typeStr)) {
+            when (NotificationType.Companion.fromString(typeStr)) {
                 NotificationType.MESSAGE -> handleMessageNotification(data)
                 NotificationType.CALL -> handleCallNotification(data)
                 NotificationType.UPDATE_STATUS -> handleStatusUpdate(data)
@@ -202,10 +201,10 @@ class FBMessagingService : FirebaseMessagingService() {
             val channel = NotificationChannel(channelId, channelName, importance).apply {
                 description = "Notifications for $channelName"
                 if (soundUri != null) {
-                    setSound(soundUri, android.app.Notification.AUDIO_ATTRIBUTES_DEFAULT)
+                    setSound(soundUri, Notification.AUDIO_ATTRIBUTES_DEFAULT)
                 }
                 enableVibration(true)
-                lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
+                lockscreenVisibility = Notification.VISIBILITY_PUBLIC
             }
             manager.createNotificationChannel(channel)
         }

@@ -1,4 +1,4 @@
-package com.commu.mobile.model
+package com.commu.mobile.model.network
 
 import com.google.gson.annotations.SerializedName
 

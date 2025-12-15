@@ -1,7 +1,6 @@
 package com.commu.mobile.data.network
 
 import com.commu.mobile.model.User
-import com.commu.mobile.model.network.AgoraTokenRequest
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.PUT

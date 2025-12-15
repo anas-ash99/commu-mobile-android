@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.commu.mobile.model.Message
 import com.commu.mobile.presentation.events.ChatScreenEvents
-import com.commu.mobile.ui.theme.AppColor
+import com.commu.mobile.presentation.ui.color.AppColor
 import com.commu.mobile.utils.getDayTime
 import java.time.Instant
 

@@ -1,4 +1,4 @@
-package com.commu.mobile.presentation
+package com.commu.mobile.presentation.shared
 
 import android.content.Intent
 import androidx.compose.runtime.Composable
@@ -12,6 +12,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navDeepLink
 import com.commu.mobile.data.enums.AppScreen
 import com.commu.mobile.data.enums.UiEvent
+import com.commu.mobile.presentation.CallActivity
 import com.commu.mobile.presentation.ui.shared.ObserveAsEvents
 import com.commu.mobile.presentation.ui.chat_screen.ChatScreen
 import com.commu.mobile.presentation.ui.home_screen.HomeScreen

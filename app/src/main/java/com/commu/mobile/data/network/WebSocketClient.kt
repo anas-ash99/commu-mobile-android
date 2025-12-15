@@ -3,9 +3,8 @@ package com.commu.mobile.data.network
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
-import com.commu.mobile.data.Constants.HOST
+import com.commu.mobile.BuildConfig
 import com.commu.mobile.data.enums.WebSocketEvent
-import com.commu.mobile.data.enums.WsMessageType
 import com.commu.mobile.data.enums.WebSocketEvent.NewAgoraToken
 import com.commu.mobile.data.enums.WebSocketEvent.NewCallRequest
 import com.commu.mobile.data.enums.WebSocketEvent.NewCallResponse
@@ -13,6 +12,7 @@ import com.commu.mobile.data.enums.WebSocketEvent.NewChatMessage
 import com.commu.mobile.data.enums.WebSocketEvent.OnlineStatusChange
 import com.commu.mobile.data.enums.WebSocketEvent.UpdateCallStatus
 import com.commu.mobile.data.enums.WebSocketEvent.UpdateUser
+import com.commu.mobile.data.enums.WsMessageType
 import com.commu.mobile.model.CallResponse
 import com.commu.mobile.model.CallWithToken
 import com.commu.mobile.model.Message
@@ -49,7 +49,7 @@ class WebSocketClient @Inject constructor (
     val event = _event.asSharedFlow()
 
     fun connect() {
-        val url = "ws://$HOST/ws/connect?clientID=${clientId}"
+        val url = "ws${BuildConfig.API_BASE_URL}/ws/connect?clientID=${clientId}"
         val request: Request = Request.Builder().url(url).build()
         if (webSocket != null) return // Already connected
         webSocket = client.newWebSocket(request, object : WebSocketListener() {

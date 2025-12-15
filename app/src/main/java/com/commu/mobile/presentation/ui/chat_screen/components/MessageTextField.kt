@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.commu.mobile.R
 import com.commu.mobile.presentation.events.ChatScreenEvents
-import com.commu.mobile.ui.theme.AppColor
+import com.commu.mobile.presentation.ui.color.AppColor
 
 @Composable
 fun MessageTextField(message:TextFieldValue, trailingIcon:Int, onAction: (ChatScreenEvents) -> Unit) {

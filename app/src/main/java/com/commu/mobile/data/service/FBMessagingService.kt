@@ -37,8 +37,10 @@ class FBMessagingService : FirebaseMessagingService() {
 
     @Inject
     lateinit var userRepository: UserRepository
+
     @Inject
     lateinit var callRepository: CallRepository
+
     @Inject
     lateinit var messageRepository: MessageRepository
 
@@ -57,7 +59,7 @@ class FBMessagingService : FirebaseMessagingService() {
 
         // Global Try-Catch to prevent Service crashes from malformed payloads
         try {
-            when (NotificationType.Companion.fromString(typeStr)) {
+            when (NotificationType.fromString(typeStr)) {
                 NotificationType.MESSAGE -> handleMessageNotification(data)
                 NotificationType.CALL -> handleCallNotification(data)
                 NotificationType.UPDATE_STATUS -> handleStatusUpdate(data)
@@ -105,7 +107,8 @@ class FBMessagingService : FirebaseMessagingService() {
 
     private fun showIncomingCallNotification(call: Call) {
         val context = applicationContext
-        val notificationManager = context.getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+        val notificationManager =
+            context.getSystemService(NOTIFICATION_SERVICE) as NotificationManager
 
         // Ensure channel exists (Optimization: only create if needed)
         ensureChannelExists(
@@ -194,20 +197,20 @@ class FBMessagingService : FirebaseMessagingService() {
         importance: Int,
         soundUri: Uri? = null
     ) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            // Check if channel already exists to avoid overhead
-            if (manager.getNotificationChannel(channelId) != null) return
 
-            val channel = NotificationChannel(channelId, channelName, importance).apply {
-                description = "Notifications for $channelName"
-                if (soundUri != null) {
-                    setSound(soundUri, Notification.AUDIO_ATTRIBUTES_DEFAULT)
-                }
-                enableVibration(true)
-                lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+        // Check if channel already exists to avoid overhead
+        if (manager.getNotificationChannel(channelId) != null) return
+
+        val channel = NotificationChannel(channelId, channelName, importance).apply {
+            description = "Notifications for $channelName"
+            if (soundUri != null) {
+                setSound(soundUri, Notification.AUDIO_ATTRIBUTES_DEFAULT)
             }
-            manager.createNotificationChannel(channel)
+            enableVibration(true)
+            lockscreenVisibility = Notification.VISIBILITY_PUBLIC
         }
+        manager.createNotificationChannel(channel)
+
     }
 
     override fun onNewToken(token: String) {

@@ -42,8 +42,8 @@ import com.commu.mobile.model.Chat
 import com.commu.mobile.model.Message
 import com.commu.mobile.model.User
 import com.commu.mobile.presentation.events.HomeScreenEvents
-import com.commu.mobile.ui.theme.AppColor
-import com.commu.mobile.ui.theme.ReadIndoctrinator
+import com.commu.mobile.presentation.ui.color.AppColor
+import com.commu.mobile.presentation.ui.color.ReadIndoctrinator
 import com.commu.mobile.utils.getTimeForChatItem
 
 @Composable

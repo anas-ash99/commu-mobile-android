@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.sp
 import com.commu.mobile.R
 import com.commu.mobile.model.Call
 import com.commu.mobile.model.CallStatus
-import com.commu.mobile.ui.theme.AppColor
+import com.commu.mobile.presentation.ui.color.AppColor
 import com.commu.mobile.utils.getTimeForCallItem
 import java.time.Instant
 

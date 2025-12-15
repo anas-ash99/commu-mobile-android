@@ -12,7 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.commu.mobile.model.Message
-import com.commu.mobile.ui.theme.ReadIndoctrinator
+import com.commu.mobile.presentation.ui.color.ReadIndoctrinator
 
 @Composable
 fun MessageStatus(message: Message) {

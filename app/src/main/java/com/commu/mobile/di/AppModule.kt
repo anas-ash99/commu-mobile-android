@@ -2,7 +2,7 @@ package com.commu.mobile.di
 
 import android.content.Context
 import androidx.room.Room
-import com.commu.mobile.data.Constants.HOST
+import com.commu.mobile.BuildConfig
 import com.commu.mobile.data.datastore.UserStore
 import com.commu.mobile.data.db.AppDatabase
 import com.commu.mobile.data.db.dao.CallDao
@@ -43,7 +43,7 @@ object AppModule {
             .readTimeout(30, TimeUnit.SECONDS)
             .writeTimeout(30, TimeUnit.SECONDS)
             .build()
-        val baseUrlLocalRealDevice = "http://$HOST"
+        val baseUrlLocalRealDevice = "http${BuildConfig.API_BASE_URL}"
         return Retrofit.Builder()
             .baseUrl(baseUrlLocalRealDevice)
             .addConverterFactory(GsonConverterFactory.create())

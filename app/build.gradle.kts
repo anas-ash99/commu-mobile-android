@@ -31,8 +31,7 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "HOST_NAME", "\"172.16.178.33\"") // run ipconfig getifaddr en0
-        buildConfigField("String", "PORT_NUMBER", "\"8080\"")
+        buildConfigField("String", "API_BASE_URL", "\"${localProperties["API_BASE_URL"]}\"")
         buildConfigField("String", "AGORA_APP_ID", "\"${localProperties["AGORA_APP_ID"]}\"")
 
     }

@@ -13,6 +13,7 @@ data class Message(
     var authorUserId: String = "",
     var otherUserId: String = "",
     var chatId: String = "",
+    var authorName:String = "",
     var content: String = "",
     var createdAt: String = "",
     var deliveredAt: String? = null,

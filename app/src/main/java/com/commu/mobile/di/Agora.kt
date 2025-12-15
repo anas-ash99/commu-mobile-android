@@ -14,9 +14,5 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object Agora {
 
-    @Singleton
-    @Provides
-    fun provideSAgoraRepo(@ApplicationContext context: Context): AgoraRepository {
-        return AgoraRepository(context)
-    }
+
 }

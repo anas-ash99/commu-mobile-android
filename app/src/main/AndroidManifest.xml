@@ -8,6 +8,10 @@
     <!-- For Android 12 or higher, the following permissions are also required -->
     <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
     <uses-permission android:name="android.permission.BLUETOOTH_SCAN"/>
+
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <!--Optional permissions-->
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
@@ -26,19 +30,45 @@
         android:theme="@style/Theme.Commumobile"
         android:usesCleartextTraffic="true"
         tools:targetApi="35">
+        <meta-data
+            android:name="AGORA_APP_ID"
+            android:value="5882fc3d6df3469f91f051edb0ea2d54"/>
         <activity
-            android:name=".MainActivity"
+            android:name=".presentation.MainActivity"
             android:exported="true"
+            android:windowSoftInputMode="adjustResize"
             android:theme="@style/Theme.Commumobile">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="myapp" android:host="navigation" />
+            </intent-filter>
         </activity>
 
+
+        <activity
+            android:name=".presentation.CallActivity"
+            android:exported="true"
+
+            >
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="myapp" android:host="navigation" />
+            </intent-filter>
+        </activity>
         <service
-            android:name=".data.MyFirebaseMessagingService"
+            android:name=".data.FBMessagingService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />

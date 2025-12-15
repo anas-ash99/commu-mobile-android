@@ -7,9 +7,9 @@ import retrofit2.http.POST
 import retrofit2.http.Path
 
 interface ChatApi {
-    @GET("chat/{userId}")
+    @GET("/chats/{userId}")
     suspend fun getChatsForUser(@Path("userId") userId:String) :ArrayList<Chat>
-    @POST("/chat")
+    @POST("/chats/")
     suspend fun saveChat(@Body chat: Chat)
 
 }

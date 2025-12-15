@@ -1,6 +1,9 @@
 package com.commu.mobile.model
 
+import com.google.gson.annotations.SerializedName
+
 data class MessageBody(
-    var to_clients:List<String> = listOf(),
+    @SerializedName("to_clients")
+    var toClients:List<String> = listOf(),
     var data:String = ""
 )

@@ -1,3 +1,12 @@
+import java.util.Properties
+
+val localProperties = Properties()
+val localPropertiesFile = rootProject.file("local.properties")
+
+if (localPropertiesFile.exists()) {
+    localProperties.load(localPropertiesFile.inputStream())
+}
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -12,19 +21,19 @@ android {
 
 
     namespace = "com.commu.mobile"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.commu.mobile"
-        minSdk = 24
-        targetSdk = 35
+        minSdk = 26
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "HOST_NAME", "\"192.168.31.74\"") // run ipconfig getifaddr en0
+        buildConfigField("String", "HOST_NAME", "\"172.16.178.33\"") // run ipconfig getifaddr en0
         buildConfigField("String", "PORT_NUMBER", "\"8080\"")
-
+        buildConfigField("String", "AGORA_APP_ID", "\"${localProperties["AGORA_APP_ID"]}\"")
 
     }
 
@@ -65,6 +74,9 @@ dependencies {
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
     testImplementation(libs.junit.jupiter)
+    implementation(libs.androidx.datastore.preferences)
+
+
     // dagger hilt
     kapt(libs.hilt.compiler)
     implementation(libs.androidx.hilt.navigation.compose)

@@ -4,7 +4,7 @@ import androidx.room.Entity
 import androidx.room.Ignore
 import androidx.room.PrimaryKey
 import androidx.room.TypeConverters
-import com.commu.mobile.data.db.Converters
+import com.commu.mobile.data.db.converter.Converters
 import kotlinx.serialization.Serializable
 
 @Entity(tableName = "chats")
@@ -14,5 +14,11 @@ data class Chat(
     var id:String = "",
     var users:List<String> = arrayListOf(),
     var createdAt:String = "",
-    var unseenMessagesCount:Int = 0
+    var unseenMessagesCount:Int = 0,
+    var isDeleted: Boolean = false,
+    @Ignore
+    var lastMessage: Message? = null,
+    @Ignore
+    var otherUser: User? = null
+
 )

@@ -19,9 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,15 +26,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import com.commu.mobile.data.enums.UiEvent
+import com.commu.mobile.presentation.CallActivity
 import com.commu.mobile.presentation.events.ChatScreenEvents
-import com.commu.mobile.presentation.ui.shared.ObserveAsEvents
 import com.commu.mobile.presentation.ui.chat_screen.components.ChatAppTopBar
 import com.commu.mobile.presentation.ui.chat_screen.components.ChatBottomBar
 import com.commu.mobile.presentation.ui.chat_screen.components.ChatList
 import com.commu.mobile.presentation.ui.chat_screen.components.DateLabel
+import com.commu.mobile.presentation.ui.shared.ObserveAsEvents
 import com.commu.mobile.presentation.viewmodel.ChatViewModel
-import com.commu.mobile.data.enums.UiEvent
-import com.commu.mobile.presentation.CallActivity
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 
